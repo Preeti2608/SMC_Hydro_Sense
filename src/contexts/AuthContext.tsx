@@ -73,13 +73,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      // if (user) {
+      //   setAuthState({
+      //     isAuthenticated: true,
+      //     username: user.email || "",
+      //     role: "operator", // keep default for now
+      //   });
+      // } 
       if (user) {
-        setAuthState({
-          isAuthenticated: true,
-          username: user.email || "",
-          role: "operator", // keep default for now
-        });
-      } else {
+  const email = user.email || "";
+
+  let role: UserRole = "operator";
+
+  if (email === "admin@smc.gov.in") {
+    role = "admin";
+  }
+
+  setAuthState({
+    isAuthenticated: true,
+    username: email,
+    role,
+  });
+} else {
         setAuthState({
           isAuthenticated: false,
           username: "",
