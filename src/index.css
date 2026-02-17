@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 200 20% 90%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 200 20% 90%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 200 20% 90%;
+
+    --primary: 185 70% 50%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 200 20% 90%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 220 15% 20%;
+    --accent-foreground: 200 20% 90%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 185 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 200 20% 80%;
+    --sidebar-primary: 185 70% 50%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 14%;
+    --sidebar-accent-foreground: 200 20% 90%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 185 70% 50%;
+
+    --scada-green: 142 71% 45%;
+    --scada-amber: 38 92% 50%;
+    --scada-red: 0 72% 51%;
+    --scada-cyan: 185 70% 50%;
+    --scada-glow: 185 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  }
+  .glow-cyan {
+    box-shadow: 0 0 12px hsl(185 70% 50% / 0.3), 0 0 4px hsl(185 70% 50% / 0.15);
+  }
+  .glow-green {
+    box-shadow: 0 0 12px hsl(142 71% 45% / 0.4);
+  }
+  .glow-amber {
+    box-shadow: 0 0 12px hsl(38 92% 50% / 0.4);
+  }
+  .glow-red {
+    box-shadow: 0 0 12px hsl(0 72% 51% / 0.4);
+  }
+  .scada-card {
+    @apply bg-card border border-border rounded-lg p-4;
+    background: linear-gradient(145deg, hsl(220 18% 11%), hsl(220 18% 9%));
+  }
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+  .status-normal {
+    @apply bg-[hsl(var(--scada-green))];
+    box-shadow: 0 0 8px hsl(142 71% 45% / 0.6);
+  }
+  .status-warning {
+    @apply bg-[hsl(var(--scada-amber))];
+    box-shadow: 0 0 8px hsl(38 92% 50% / 0.6);
+  }
+  .status-critical {
+    @apply bg-[hsl(var(--scada-red))];
+    box-shadow: 0 0 8px hsl(0 72% 51% / 0.6);
+  }
+}
